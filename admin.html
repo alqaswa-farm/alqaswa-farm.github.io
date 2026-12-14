@@ -95,13 +95,13 @@ const SCHEMA=[
  {g:'الواجهة الرئيسية',f:[T('hero','',  'obj',{f:[T('title','العنوان'),T('text','الوصف','area'),T('badge','شارة العرض الذهبية (اتركها فارغة لإخفائها)')]})]},
  {g:'عن المزرعة والمميزات',f:[T('about','نص «عن المزرعة»','area'),T('features','المميزات','list',{name:'ميزة',f:[T('icon','الأيقونة','select',{o:ICONS}),T('title','العنوان'),T('text','الوصف','area')]})]},
  {g:'الأقسام',f:[T('sectionsNote','ملاحظة تحت العنوان'),T('sections','الأقسام','list',{name:'قسم',f:[T('tag','الشارة (مثال: القسم الأول)'),T('title','اسم القسم'),T('text','الوصف','area'),T('items','المرافق','strs'),T('images','الصور (أول 3 تظهر)','imgs')]})]},
- {g:'الأنشطة',f:[T('activities','الأنشطة','list',{name:'نشاط',f:[T('title','الاسم'),T('text','الوصف','area'),T('image','الصورة (اتركها فارغة لرسمة الدباب)','img'),T('soon','قريبًا (غير متاح للحجز حاليًا)','bool')]})]},
+ {g:'الأنشطة',f:[T('activities','الأنشطة','list',{name:'نشاط',f:[T('title','الاسم'),T('text','الوصف','area'),T('image','الصورة (اتركها فارغة لرسمة الدباب)','img'),T('soon','قريبًا (غير متاح للحجز حاليًا)','bool'),T('book','يظهر كخيار في نموذج الحجز','bool')]})]},
  {g:'معرض الصور',f:[T('gallery','الصور','list',{name:'صورة',f:[T('image','الصورة','img'),T('caption','التعليق')]})]},
  {g:'الأسعار والعروض',f:[T('pricesNote','ملاحظة الأسعار','area'),T('offers','العروض','list',{name:'عرض',f:[T('badge','الشارة (مثال: خصم 40٪)'),T('title','العنوان'),T('text','التفاصيل')]}),T('prices','الأسعار','list',{name:'سعر',f:[T('title','الفترة'),T('days','الأيام'),T('old','السعر قبل الخصم (فارغ = بدون شطب)'),T('price','السعر الحالي')]}),T('payNote','تنبيه الدفع (يظهر بارزًا)')]},
  {g:'الأوقات والتأمين والحساب',f:[T('checkin','وقت الدخول'),T('checkout','وقت الخروج'),T('insurance','التأمين'),T('extraNote','ملاحظة إضافية'),T('bank','','obj',{f:[T('bank','اسم البنك'),T('name','صاحب الحساب'),T('iban','الآيبان'),T('swift','رمز السويفت')]})]},
  {g:'شروط الحجز',f:[T('terms','الشروط','strs')]}
 ];
-const blank=f=>{const o={};for(const x of f)o[x.k]=x.t==='bool'?false:x.t==='strs'||x.t==='imgs'?[]:x.t==='select'?Object.keys(x.o)[0]:'';return o};
+const blank=f=>{const o={};for(const x of f)o[x.k]=x.t==='bool'?x.k==='book':x.t==='strs'||x.t==='imgs'?[]:x.t==='select'?Object.keys(x.o)[0]:'';return o};
 const mark=()=>{dirty=true};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);for(const k of kids)if(k!=null)e.append(k);return e};
 

@@ -256,7 +256,7 @@ function render(){
   $('sec-note').textContent=C.sectionsNote||'';
   $('secs').innerHTML=(C.sections||[]).map(s=>`<div class="sec"><div class="pics">${(s.images||[]).slice(0,3).map(i=>`<img src="${src(i)}" alt="${esc(s.title)}" loading="lazy">`).join('')}</div><div><span class="tag">${esc(s.tag)}</span><h3>${esc(s.title)}</h3><p style="color:var(--mute);margin:6px 0 0">${esc(s.text)}</p><ul>${(s.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></div>`).join('');
   $('acts').innerHTML=(C.activities||[]).map(a=>`<article>${a.image?`<img src="${src(a.image)}" alt="${esc(a.title)}" loading="lazy">`:atv}<div>${a.soon?'<span class="soon">قريبًا</span>':''}<h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></article>`).join('');
-  $('chk').innerHTML=(C.activities||[]).filter(a=>!a.soon).map(a=>`<label><input type="checkbox" value="${esc(a.title)}">${esc(a.title)}</label>`).join('');
+  $('chk').innerHTML=(C.activities||[]).filter(a=>!a.soon&&a.book!==false).map(a=>`<label><input type="checkbox" value="${esc(a.title)}">${esc(a.title)}</label>`).join('');
   $('gal').innerHTML=(C.gallery||[]).map(g=>`<figure><img src="${src(g.image)}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('');
   $('p-note').textContent=C.pricesNote||'';
   $('offers').innerHTML=(C.offers||[]).map(o=>`<div class="offer"><b>${esc(o.badge)}</b><span><strong>${esc(o.title)}</strong> ${esc(o.text)}</span></div>`).join('');
